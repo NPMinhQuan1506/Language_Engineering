@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; }
+body { font-family: system-ui, sans-serif; color: #17232e; background: #f3f6f8; }
+.app { height: 100%; display: flex; flex-direction: column; }
+.navigation { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; background: #fff; border-bottom: 1px solid #d5dfe6; }
+.navigation nav { display: flex; gap: 8px; }
+button, .drive-heading a { font: inherit; cursor: pointer; border: 1px solid #c6d7db; border-radius: 6px; padding: 8px 12px; background: white; color: #0b6e75; text-decoration: none; }
+button[aria-current] { background: #0b6e75; color: white; }
+iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }
+.drive-page { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 24px; gap: 12px; }
+.drive-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.drive-heading h1 { font-size: 1.5rem; margin: 0 0 6px; }
+.drive-heading p, .hint { color: #526474; margin: 0; font-size: .9rem; }
+.drive-heading a { white-space: nowrap; }
+.drive-page iframe { background: white; border: 1px solid #d5dfe6; border-radius: 8px; }
+@media (max-width: 600px) { .navigation, .drive-heading { align-items: flex-start; flex-direction: column; } .drive-page { padding: 16px; } }

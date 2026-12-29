@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P0 Foundation W01: Mục lục song ngữ</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#17232e;--sub:#526474;--line:#d5dfe6;--acc:#0b6e75;--tag:#e1f0f0}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a22;--card:#19252f;--ink:#e7eef3;--sub:#a0b2c0;--line:#2d3e4b;--acc:#62c9c6;--tag:#1e383d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 16px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}
+p{color:var(--sub);margin:0 0 14px}
+button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;margin-right:6px}
+progress{width:100%;accent-color:var(--acc);margin-top:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:10px}
+summary{cursor:pointer;padding:13px 16px;font-weight:700}
+summary small{display:block;font-weight:400;color:var(--sub);margin-left:18px}
+summary:focus-visible,button:focus-visible{outline:2px solid var(--acc)}
+ul{list-style:none;margin:0;padding:0 16px 8px}
+li{border-top:1px solid var(--line);padding:9px 0}
+label{display:flex;gap:10px;cursor:pointer}
+input{accent-color:var(--acc);width:16px;height:16px;margin:4px 0 0;flex:none}
+.vi{display:block;color:var(--sub)}
+.tag{display:inline-block;background:var(--tag);color:var(--acc);font-size:12px;font-weight:500;border-radius:4px;padding:0 7px;margin-left:6px}
+.child{margin-left:28px}
+</style>
+</head>
+<body>
+<main>
+<h1>Master Table of Contents &amp; Working Tracker</h1>
+<p>Mục lục tổng và bảng theo dõi tiến độ (P0_Foundation_W01)</p>
+<button id="open">Mở tất cả</button><button id="close">Đóng tất cả</button>
+<progress id="bar" value="0"></progress><p id="count"></p>
+<div id="toc"></div>
+</main>
+<script>
+// Mỗi dòng: số|English|Tiếng Việt|nhãn. Dòng bắt đầu bằng # là tiêu đề khối.
+const data=`
+#Depth conventions|Quy ước độ sâu (Ch 01–04)
+-|[Full Format]: all 8 parts of the Research Section Format, for core concepts that affect how you learn|Đủ 8 mục, cho khái niệm cốt lõi ảnh hưởng trực tiếp đến cách học
+-|[Compact]: Definition + Mechanism + Key Takeaway/Application|Định nghĩa + Cơ chế + Ý chính/Ứng dụng, viết gọn
+-|[Outcome X/9]: required deliverable|Sản phẩm đầu ra bắt buộc
+#01. Nature of Language|Bản chất ngôn ngữ. Ưu tiên cao, 1–2 trang
+1.1|Definition of Language|Định nghĩa ngôn ngữ|Compact
+1.2|Origin and Evolution of Language|Nguồn gốc và sự tiến hóa của ngôn ngữ|Compact
+1.3|Purpose and Functions of Language|Mục đích và chức năng của ngôn ngữ|Compact
+1.4|Language, Cognition, Thought and Knowledge|Ngôn ngữ, nhận thức, tư duy và tri thức|Full Format
+1.5|Language as a Symbolic System|Ngôn ngữ như một hệ thống ký hiệu|Compact
+1.6|Universal and Language-specific Properties|Đặc tính phổ quát và đặc tính riêng|Full Format
+1.7|Research Findings and Learning Implications|Kết quả nghiên cứu và ý nghĩa với việc học|Outcome 1/9: Research Summary
+#02. Language Architecture|Kiến trúc ngôn ngữ. Trọng yếu, 2–4 trang
+2.1|Language Architecture Overview|Tổng quan kiến trúc ngôn ngữ|Compact
+2.2|Phonetics|Ngữ âm học|Full Format
+2.3|Phonology|Âm vị học|Full Format
+2.4|Prosody|Ngữ điệu và nhịp điệu|Full Format
+2.5|Lexicon|Hệ thống từ vựng|Compact
+2.6|Morphology|Hình thái học|Full Format
+2.7|Syntax|Cú pháp|Full Format
+2.8|Semantics|Ngữ nghĩa học|Compact
+2.9|Pragmatics|Ngữ dụng học|Compact
+2.10|Discourse|Diễn ngôn|Compact
+2.11|Orthography|Hệ thống chữ viết và chính tả|Full Format
+2.12|Language Architecture Concept Map (Mermaid)|Sơ đồ khái niệm kiến trúc ngôn ngữ|Outcome 2/9
+2.13|Vietnamese vs. English vs. Japanese|So sánh tiếng Việt, Anh, Nhật|Outcome 3/9: Comparison Matrix
+2.14|Research Findings and Learning Implications|Kết quả nghiên cứu và ý nghĩa với việc học
+#03. Language Acquisition|Cơ chế tiếp thu ngôn ngữ. Trọng yếu, 2–4 trang
+3.1|First Language Acquisition (L1)|Tiếp thu ngôn ngữ thứ nhất|Compact
+3.2|Second Language Acquisition (L2)|Tiếp thu ngôn ngữ thứ hai|Full Format
+3.3|Children vs. Adult Language Acquisition|Trẻ em và người lớn tiếp thu ngôn ngữ|Full Format
+3.4|Brain and Language Processing|Não bộ và xử lý ngôn ngữ|Compact
+3.5|Neuroplasticity|Tính dẻo thần kinh|Compact
+3.6|Memory Systems and Consolidation|Hệ thống trí nhớ và quá trình củng cố|Full Format
+3.7|Pattern Recognition and Statistical Learning|Nhận diện quy luật và học theo thống kê|Full Format
+3.8|Input, Interaction, Output and Feedback|Đầu vào, tương tác, đầu ra và phản hồi|Full Format
+3.9|Retrieval and Automaticity|Truy xuất và tự động hóa|Full Format
+3.10|Language Transfer and Interference|Chuyển di và giao thoa ngôn ngữ|Full Format
+3.11|Multilingual Language Acquisition|Tiếp thu đa ngôn ngữ|Compact
+3.12|Language Acquisition Mechanism Diagram (Mermaid)|Sơ đồ cơ chế tiếp thu ngôn ngữ|Outcome 4/9
+3.13|Research Findings and Learning Implications|Kết quả nghiên cứu và ý nghĩa với việc học
+#04. Scientific Evidence|Cơ sở khoa học. Ưu tiên cao, 2–3 trang
+4.1|Research Questions and Methodology|Câu hỏi và phương pháp nghiên cứu|Compact
+4.2|Major Theories (Krashen, Swain, Long, Usage-Based, Skill Acquisition)|Các lý thuyết chính về tiếp thu ngôn ngữ
+4.3|Neuroscience and Cognitive Science Evidence|Bằng chứng khoa học thần kinh và nhận thức
+4.4|Memory and Learning Science (Spaced Repetition, Testing Effect, Dual Coding)|Bằng chứng về trí nhớ và học tập (lặp lại ngắt quãng, hiệu ứng kiểm tra, mã hóa kép)
+4.5|Second Language Acquisition Studies|Nghiên cứu về tiếp thu ngôn ngữ thứ hai
+4.6|Scientific Evidence Comparison Matrix|Ma trận so sánh bằng chứng khoa học|Outcome 5/9
+4.7|Contradictions and Research Limitations|Mâu thuẫn và hạn chế của nghiên cứu
+4.8|Evidence-based Learning Principles|Nguyên tắc học dựa trên bằng chứng
+4.9|References and Bibliography|Tài liệu tham khảo và thư mục
+#05. Personal Learning Methodology|Phương pháp học cá nhân. Trọng yếu, 2–3 trang
+5.1|Personal Learning Objectives and Constraints|Mục tiêu và giới hạn học tập cá nhân
+5.2|Existing Learning Method Assessment|Đánh giá phương pháp học hiện tại
+5.3|Learning Method Comparison|So sánh các phương pháp học|Outcome 6/9: Comparison Matrix
+5.4|Comprehensible Input|Đầu vào có thể hiểu được
+5.5|Active Recall and Spaced Repetition|Chủ động gợi nhớ và lặp lại ngắt quãng
+5.6|Shadowing and Pronunciation Practice|Nói đuổi và luyện phát âm
+5.7|Sentence Mining and Contextual Learning|Thu thập câu mẫu và học theo ngữ cảnh
+5.8|Active Output and Corrective Feedback|Chủ động nói, viết và nhận phản hồi sửa lỗi
+5.9|Immersion and Real-world Application|Đắm mình trong ngôn ngữ và ứng dụng thực tế
+5.10|Selected Personal Learning Methods|Các phương pháp học được chọn
+5.11|Personal Learning Workflow|Quy trình học cá nhân|Outcome 7/9
+5.12|Knowledge Management and Error Bank|Quản lý kiến thức và ngân hàng lỗi sai
+5.13|Progress Measurement and Optimization|Đo lường tiến độ và tối ưu
+#06. English Learning Framework V1|Khung học tiếng Anh V1. Trọng yếu, 3–4 trang, Learning Framework Format
+6.1|Learning Objectives and Target Proficiency|Mục tiêu và trình độ hướng tới
+6.2|Current Proficiency and Baseline Assessment|Trình độ hiện tại và đánh giá đầu vào
+6.3|English Language Characteristics|Đặc điểm của tiếng Anh
+6.4|Personal Knowledge and Skill Gaps|Lỗ hổng kiến thức và kỹ năng
+6.5|English Learning Curriculum|Chương trình học tiếng Anh
+>6.5.1|Phonetics and Pronunciation|Ngữ âm và phát âm
+>6.5.2|Vocabulary|Từ vựng
+>6.5.3|Grammar|Ngữ pháp
+>6.5.4|Listening|Nghe
+>6.5.5|Speaking|Nói
+>6.5.6|Reading|Đọc
+>6.5.7|Writing|Viết
+>6.5.8|Professional and Technical English|Tiếng Anh công việc và chuyên ngành
+>6.5.9|Communication and Interview Skills|Kỹ năng giao tiếp và phỏng vấn
+6.6|Learning Methods and Exercises|Phương pháp học và bài tập
+6.7|Learning Resources and Tools|Tài liệu và công cụ học
+6.8|Daily and Weekly Learning Schedule|Lịch học hằng ngày và hằng tuần
+6.9|Learning Roadmap and Milestones|Lộ trình và cột mốc|Outcome 8/9: Curriculum & Roadmap V1
+6.10|Assessment Criteria and KPIs|Tiêu chí đánh giá và KPI
+6.11|Risks and Mitigation Strategies|Rủi ro và cách giảm thiểu
+#07. Japanese Learning Framework V1|Khung học tiếng Nhật V1. Ưu tiên cao, 2–3 trang, Learning Framework Format
+7.1|Learning Objectives and Target Proficiency|Mục tiêu và trình độ hướng tới
+7.2|Current Proficiency and Baseline Assessment|Trình độ hiện tại và đánh giá đầu vào
+7.3|Japanese Language Characteristics|Đặc điểm của tiếng Nhật
+7.4|Personal Knowledge and Skill Gaps|Lỗ hổng kiến thức và kỹ năng
+7.5|Japanese Learning Curriculum|Chương trình học tiếng Nhật
+>7.5.1|Hiragana|Bảng chữ Hiragana
+>7.5.2|Katakana|Bảng chữ Katakana
+>7.5.3|Kanji|Chữ Hán
+>7.5.4|Phonetics, Mora and Pitch Accent|Ngữ âm, phách và trọng âm cao độ
+>7.5.5|Vocabulary|Từ vựng
+>7.5.6|Grammar and Particles|Ngữ pháp và trợ từ
+>7.5.7|Listening|Nghe
+>7.5.8|Speaking|Nói
+>7.5.9|Reading|Đọc
+>7.5.10|Writing|Viết
+>7.5.11|Japanese Culture and Communication|Văn hóa và giao tiếp Nhật Bản
+7.6|Learning Methods and Exercises|Phương pháp học và bài tập
+7.7|Learning Resources and Tools|Tài liệu và công cụ học
+7.8|Daily and Weekly Learning Schedule|Lịch học hằng ngày và hằng tuần
+7.9|Learning Roadmap and Milestones|Lộ trình và cột mốc|Outcome 9/9: Curriculum & Roadmap V1
+7.10|Assessment Criteria and KPIs|Tiêu chí đánh giá và KPI
+7.11|Risks and Mitigation Strategies|Rủi ro và cách giảm thiểu
+#Appendices|Phụ lục tổng hợp và tra cứu
+A|Language Architecture Concept Map|Sơ đồ kiến trúc ngôn ngữ (từ 2.12)
+B|Language Acquisition Mechanism Diagram|Sơ đồ cơ chế tiếp thu (từ 3.12)
+C|VI–EN–JP Comparison Matrix|Ma trận so sánh Việt–Anh–Nhật (từ 2.13)
+D|Scientific Evidence Matrix|Ma trận bằng chứng khoa học (từ 4.6)
+E|Learning Method Comparison Matrix|Ma trận so sánh phương pháp học (từ 5.3)
+F|Glossary of Linguistic Terms|Bảng thuật ngữ ngôn ngữ học
+G|Research Questions and Unresolved Issues|Câu hỏi nghiên cứu và vấn đề còn bỏ ngỏ
+H|Document Revision History|Lịch sử chỉnh sửa tài liệu
+#Implementation Roadmap|Lộ trình triển khai
+-|Phase 1: Chapter 01 + Outcome 1|Chặng 1: Chương 01 + Outcome 1
+-|Phase 2: Chapter 02 in two rounds (2.1–2.7, 2.8–2.14) + Outcomes 2, 3|Chặng 2: Chương 02, chia 2 lượt
+-|Phase 3: Chapter 03 in two rounds (3.1–3.7, 3.8–3.13) + Outcome 4|Chặng 3: Chương 03, chia 2 lượt
+-|Phase 4: Chapter 04 + Outcome 5, verify all citations|Chặng 4: Chương 04, kiểm chứng toàn bộ trích dẫn
+-|Phase 5: Chapter 05 + Outcomes 6, 7|Chặng 5: Chương 05 + Outcome 6, 7
+-|Phases 6–7: Chapters 06, 07 + Outcomes 8, 9|Chặng 6–7: dựa trên thông số cá nhân
+-|Phase 8: Appendices A–H and final review|Chặng 8: Phụ lục A–H và rà soát tổng thể`;
+
+const toc=document.getElementById('toc');
+let saved={};try{saved=JSON.parse(localStorage.getItem('p0toc'))||{}}catch(e){}
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+let list;
+for(const row of data.trim().split('\n')){
+  if(row[0]==='#'){
+    const [en,vi]=row.slice(1).split('|');
+    const d=el('details'),s=el('summary','',en);
+    s.append(el('small','',vi));list=el('ul');d.append(s,list);toc.append(d);continue;
+  }
+  const child=row[0]==='>';
+  const [no,en,vi,tag]=(child?row.slice(1):row).split('|');
+  const li=el('li',child?'child':''),text=el('span','',no==='-'?en:no+'. '+en);
+  if(tag)text.append(el('span','tag',tag));
+  text.append(el('span','vi',vi));
+  if(no==='-')li.append(text);
+  else{
+    const lb=el('label'),cb=el('input');cb.type='checkbox';cb.checked=!!saved[no];
+    cb.onchange=()=>{saved[no]=cb.checked;try{localStorage.setItem('p0toc',JSON.stringify(saved))}catch(e){}update()};
+    lb.append(cb,text);li.append(lb);
+  }
+  list.append(li);
+}
+function update(){
+  const all=[...toc.querySelectorAll('input')],n=all.filter(c=>c.checked).length;
+  bar.max=all.length;bar.value=n;count.textContent=`Đã xong ${n}/${all.length} mục`;
+}
+const setAll=v=>toc.querySelectorAll('details').forEach(d=>d.open=v);
+document.getElementById('open').onclick=()=>setAll(true);
+document.getElementById('close').onclick=()=>setAll(false);
+update();
+</script>
+</body>
+</html>
